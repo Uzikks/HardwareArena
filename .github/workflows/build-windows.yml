@@ -1,0 +1,38 @@
+name: Build Hardware Arena Windows x64
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install Inno Setup if necessary
+        shell: powershell
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe") -and !(Test-Path "$env:ProgramFiles/Inno Setup 6/ISCC.exe")) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          }
+      - name: Build and smoke-test Windows executables
+        shell: powershell
+        run: ./BUILD_WINDOWS.ps1
+      - name: Install and smoke-test installed executable
+        shell: powershell
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP 'HardwareArenaInstall'
+          $installer = Start-Process -FilePath (Resolve-Path releases/HardwareArena_Setup.exe).Path -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',('/DIR="'+$target+'"')) -Wait -PassThru
+          if ($installer.ExitCode -ne 0) { throw 'Installer failed' }
+          & "$target/HardwareArena.exe" --self-test
+          if ($LASTEXITCODE -ne 0) { throw 'Installed executable self-test failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HardwareArena-Windows-x64
+          path: releases/*
+          if-no-files-found: error

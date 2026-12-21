@@ -1,0 +1,46 @@
+HARDWARE ARENA 2.2.0 - candidato a release Windows x64
+
+COMO USAR
+1. Extraia em pasta nova (ex.: Downloads\HardwareArena22). Nao reutilize .venv de versoes antigas.
+2. Para executar o codigo: INICIAR.bat. Para distribuir: COMPILAR_TUDO.bat.
+   O desenvolvedor precisa de Python 3.12 x64 e Inno Setup 6. A compilacao baixa
+   o PresentMon oficial e dependencias; os membros nao precisam instalar Python.
+   Para gerar apenas o portatil: COMPILAR_TUDO.bat -SkipInstaller
+3. Arquivos esperados: releases\HardwareArena_Setup.exe e HardwareArena_Portable.exe.
+   Teste o aplicativo, o instalador e a captura de FPS antes de distribuir.
+4. Se a politica corporativa impedir a execucao, consulte o administrador.
+   O BAT usa politica de execucao limitada ao processo, nao altera o sistema.
+
+NOVIDADES
+- Aba Perifericos: relatorio gamer limpo, interfaces auxiliares omitidas.
+- Aba Inventario avancado: detalhes PnP, VID/PID, fabricante, interfaces virtuais.
+- Agrupamento por ContainerId ou ancestral USB quando disponivel. Somente
+  rotulos locais temporarios sao exportados, nao IDs completos/seriais.
+- Sem grupo fisico, agrupa por VID/PID e indica essa limitacao. Dois dispositivos
+  iguais sem identidade fisica disponivel podem aparecer como um so modelo.
+- Base inicial de identificadores observados no setup fornecido. NOCLIP exige
+  tambem evidencia do nome; modelos comerciais/edicoes especiais sao manuais.
+- Perfil manual persistente (botao Salvar meu setup neste PC); importar o perfil
+  de exemplo somente no computador do YziKKs. Nao ha aprendizado coletivo.
+- Resolucao e Hz atuais do Windows; resolucao do jogo sugerida, deve ser confirmada.
+  Desmarque a sugestao automatica para testar em resolucao diferente da do desktop.
+- Relatorio RAM mais compacto; VRAM nominal da RTX 4070 Ti indicada separadamente
+  da memoria reportada pelo DXGI. Nomes de discos simplificados no TXT gamer.
+- Verificacao do Python por arquivo .py (evita erro de aspas win32 no PS 5.1).
+- Instalador Inno Setup em PT-BR. Workflow Windows para build e smoke test mantido.
+
+BENCHMARK
+Use a aba FPS real, entre no jogo, informe mapa/modo/resolucao/preset, confirme e
+pressione F9. Ranking exige 3 capturas de 180s elegiveis por mesmo perfil. A coleta
+ETW nao injeta codigo no jogo. Sintetico continua fixo em 1080p; protocolos de
+pontuacao preservados. A captura e configuracoes nao foram validadas neste Windows.
+Bot opcional em bot/; configure conforme LEIA-ME-2.0.txt.
+
+LIMITACOES E TESTES
+18 testes unitarios aprovados no Linux, incluindo dados reproduzidos do relatorio
+PnP fornecido, dois dispositivos iguais com grupos distintos, filtro virtual,
+VRAM/RAM e resolucao sem correspondencia EDID. Sintaxe Python verificada.
+Nao foi executado Windows, PowerShell, Inno Setup, PresentMon, GUI ou Vanguard
+neste ambiente. EXEs nao incluidos, precisam ser gerados no Windows. O banco
+inicial nao cobre todos os VID/PID; perfis de audio analogico, fontes e mousepads
+podem exigir cadastro manual. Telemetria e limites da versao 2.1.2 preservados.

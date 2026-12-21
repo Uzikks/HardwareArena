@@ -1,0 +1,28 @@
+HARDWARE ARENA 2.3.0 | LIVE CAPTURE
+===================================
+Base: 2.2.0. Preserva inventário, testes sintéticos, histórico, exportação e bot.
+
+COMPILAR (somente desenvolvedor)
+1. Extraia em pasta nova. Feche versões anteriores do aplicativo.
+2. Execute COMPILAR_TUDO.bat em terminal normal. Requer Python 3.12 x64 e Inno Setup 6 para o instalador.
+3. Os arquivos releases/HardwareArena_Setup.exe e HardwareArena_Portable.exe incluem runtime Python, bibliotecas e PresentMon. Para somente portátil: COMPILAR_TUDO.bat -SkipInstaller.
+4. Não distribua antes de testar ambos em Windows, idealmente também numa máquina sem Python.
+
+CAPTURA REAL
+1. Detecte o PC e informe o nickname. Abra FPS real • Jogos.
+2. Escolha Automático (detecta processo do jogo em primeiro plano ou único compatível aberto) ou selecione o jogo. Confirme mapa, modo, preset, resolução real do jogo e duração. A resolução sugerida é a do desktop; não se verifica o jogo automaticamente.
+3. Entre em uma partida e pressione F9. Na primeira captura, use 60s para diagnóstico. Aceite o UAC se solicitado, usando a mesma conta do Windows. Volte ao jogo durante a contagem de 5s, após a autorização. Se o usuário já possuir permissão ETW, não é necessário elevar.
+4. O painel mostra FPS recente (janela ~1s de frames recebidos), média acumulada, quantidade de frames, PID, foco e perdas de foco. A atualização é aproximada a cada 0,5s e depende do flush do CSV do PresentMon; não é overlay. Para ver ao vivo sem sair do jogo, use um segundo monitor. Não use Alt+Tab em captura oficial.
+5. O relatório final usa a swapchain dominante, sem misturar PIDs. A captura bruta e o log ficam em %LOCALAPPDATA%\HardwareArena\captures\<id>. A ausência de frames não é tratada como zero FPS.
+
+VALIDAÇÃO
+Protocolo HA-GAME-2.3-PM2.3.1-V1-FOCUS2. Ranking: 180s, três capturas distintas, perfil igual, jogo em foco >=95%, nenhuma perda de foco observada, <=2s de tempo de amostragem desconhecido e duração de foco próxima à duração da captura. Perdas de foco invalidam ranking, mas o resultado continua no histórico. Não se remove stutter. O monitoramento verifica janela ativa a cada ~100ms; não identifica a tecla Alt+Tab especificamente e pode perder transições mais curtas. Não detecta menus dentro do jogo. Configurações são declaradas, não verificadas; não é antifraude.
+
+UAC
+Somente um processo auxiliar de captura é elevado sob demanda, sem mudar política PowerShell, grupo do usuário ou Vanguard. Se o usuário negar UAC, a captura não inicia. Se for exigida uma conta administrativa diferente, a configuração atual não suporta esse cenário. Use uma conta com permissão de monitoramento ETW aprovada pelo administrador. O cancelamento sinaliza o auxiliar para encerrar apenas sua própria sessão ETW; existe limite de tempo no auxiliar.
+
+BOT
+Atualize também a pasta bot, porque o novo protocolo inclui campos de foco. Relatórios antigos permanecem no histórico, porém não são elegíveis para o novo ranking real. Bot precisa de token próprio e aprovação manual. Nenhum resultado é enviado automaticamente.
+
+TESTES E LIMITES
+25 testes automatizados passaram no Linux, incluindo CSV incremental, múltiplas swapchains, PID, perda de foco, amostras desconhecidas e elegibilidade. Sintaxe Python compilada. Windows/UAC, EXEs, instalador, interface, comportamento real de flush CSV e captura de Valorant nesta versão ainda não foram testados. PresentMon 2.3.1 é obtido da release oficial no build. Sem injeção, leitura da memória do jogo ou mudanças no anti-cheat. Caso falhe, envie capture.log e informações do painel.

@@ -1,0 +1,18 @@
+# Ambientes e caches
+.venv/
+.venv-build/
+__pycache__/
+*.pyc
+
+# Saídas de build (os .exe vão em Releases)
+build/
+dist/
+releases/
+*.exe
+
+# Baixado por PREPARAR_CAPTURA.ps1
+tools/
+
+# Dados locais e segredos
+*.sqlite3
+.env

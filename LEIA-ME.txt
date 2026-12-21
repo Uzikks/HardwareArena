@@ -1,0 +1,93 @@
+HARDWARE ARENA 1.0 | HALL OF HARDWARE
+====================================
+Windows 10/11, 64 bits. Aplicativo local, sem conta, sem telemetria e sem envio automático.
+
+COMO USAR
+1. Extraia o ZIP inteiro em uma pasta normal (não execute de dentro do ZIP).
+2. Instale Python 3.12 de 64 bits, com o launcher py, caso não tenha:
+   https://www.python.org/downloads/windows/
+3. Execute INICIAR.bat. Na primeira abertura, ele instala ModernGL e glcontext
+   em uma pasta .venv local. Essa instalação precisa de internet.
+4. Digite o nickname e opcionalmente a fonte. Clique em Benchmark gamer.
+   Feche jogos, gravações, downloads e apps pesados; mantenha o notebook na tomada.
+   O teste coloca CPU/GPU sob carga. Se houver instabilidade ou calor anormal,
+   clique em Cancelar. Nenhum overclock ou alteração no Windows é feito.
+5. Confira o modelo da GPU testada (especialmente PCs com iGPU ou notebooks).
+   Se estiver incorreto, em Configurações > Sistema > Tela > Gráficos, selecione
+   .venv\Scripts\python.exe (ou HardwareArena.exe) e escolha Alto desempenho;
+   feche o programa e rode novamente. A escolha do OpenGL depende do driver.
+6. Exporte JSON + TXT. Envie o JSON ao administrador no Discord.
+
+ADMINISTRADOR
+Aba Ranking do servidor > Importar relatórios JSON > escolha vários arquivos.
+Um nickname duplicado substitui o anterior. Selecione Geral ou Competitivo.
+Copiar ranking Discord gera texto pronto para colar. A lista fica na memória:
+conserve os JSONs e reimporte quando abrir o aplicativo novamente.
+
+DISTRIBUIR PARA OS MEMBROS SEM PYTHON
+Em um Windows, execute INICIAR.bat uma vez, feche a janela e execute CRIAR_EXE.bat.
+O script instala PyInstaller e tenta criar dist\HardwareArena\HardwareArena.exe.
+Distribua a pasta dist\HardwareArena inteira (compactada em ZIP); não só o EXE.
+Esse build não foi produzido nem validado no Windows neste ambiente.
+
+O QUE É MEDIDO
+- Inventário via CIM: CPU, placa-mãe, GPU e driver, RAM/módulos/velocidade,
+  discos, BIOS e Windows. VRAM dedicada via DXGI (não usa AdapterRAM de 32 bits).
+- Fabricante/modelo/marca quando expostos pelo firmware/driver. O fabricante
+  da placa de vídeo parceira (ASUS, Gigabyte etc.) nem sempre é informado.
+- Fonte manual: software normalmente não detecta fabricante/modelo da fonte.
+- CPU: PBKDF2-HMAC-SHA256 em OpenSSL, 3 rodadas single e 3 multi, mediana.
+- GPU: OpenGL 3.3, renderização offscreen 1080p, textura determinística, 4 passes
+  com blend e 16 luzes; sem VSync. 3 rodadas, sincronização por frame, FPS médio
+  e 1% low (1000 / média dos 1% frametimes mais lentos). Não é um jogo real.
+- RAM: cópia sequencial de bloco de 32 MiB (3 rodadas).
+- NVIDIA: temperatura antes/depois se nvidia-smi estiver disponível, não pico.
+- Armazenamento: somente inventário; não há benchmark de disco nesta versão.
+- Nenhuma captura de jogo automática: importe CSV de PresentMon ou exportação
+  de frametimes (MsBetweenPresents ou FrameTime em milissegundos). Exporte
+  um único processo e swapchain. Recomenda-se uma captura de pelo menos 60s,
+  mesmo mapa/cenário/resolução/preset, 3 vezes. O app exige 300 frames válidos.
+  A importação calcula FPS e 1% low, sem modificar o ranking sintético.
+
+PONTUAÇÃO (RELATIVA, NÃO É FPS DE VALORANT)
+Geral: GPU 65%, CPU single 25%, CPU multi 10%.
+Competitivo: GPU 35%, CPU single 50%, CPU multi 15%.
+HPS = 10000 * soma(peso * métrica / melhor métrica entre participantes).
+Os pontos podem mudar ao adicionar um PC mais rápido; o líder nem sempre
+chega a 10000, pois PCs diferentes podem liderar métricas distintas.
+Somente relatórios completos do mesmo protocolo e Python 3.12 entram.
+RAM, fonte, placa-mãe, RGB, SSD, monitor e preço não somam pontos artificiais.
+Os pesos são uma proposta inicial, não uma calibração por jogos reais.
+PBKDF2 mede criptografia, não simulação de jogo; GPU mede uma cena sintética.
+Drivers, versão do OpenSSL, processos em segundo plano, clocks e refrigeração
+podem afetar os resultados. Use a mesma distribuição do app para todos.
+Relatórios JSON são locais e editáveis, sem assinatura; não são antifraude.
+Para validar resultados competitivos, peça captura/stream ao vivo.
+
+TESTES E LIMITAÇÕES DA ENTREGA
+Código compilado sintaticamente e testes locais de pontuação, CSV, 1% low e
+CPU realizados em Linux. O inventário Windows, interface gráfica, OpenGL real
+no Windows e geração do EXE não foram executados neste ambiente. Se GPU ou CPU
+falhar, o relatório não entra no ranking. Nenhum resultado é inventado.
+Versão inicial; não é equivalente a 3DMark/CapFrameX calibrado para jogos.
+
+ATUALIZAÇÃO 1.1 - INVENTÁRIO ESTENDIDO
+=====================================
+Use Detectar PC e abra a aba Periféricos e setup. O aplicativo consulta
+EDID (marca/modelo do monitor quando anunciado), modos ativos de vídeo,
+PnP e descrições USB. Mostra VID/PID como referência de fabricante da
+interface USB, não como garantia da marca comercial. Periféricos de
+interfaces compostas podem aparecer em mais de uma categoria; entradas
+idênticas são consolidadas. Em caso de ambiguidade, confirme manualmente.
+O campo de Hz mostra a frequência ATUAL, não a frequência máxima suportada.
+Em monitores idênticos ou modo espelhado, o modo pode ser mostrado separado.
+Headsets, microfones, caixas e controles aparecem nas categorias de áudio,
+HID e USB conforme o Windows. Informe o modelo comercial nos campos manuais.
+Fonte, mousepad, gabinete e cooler passivo normalmente não são detectáveis.
+O relatório JSON inclui todos os dispositivos selecionados, o TXT Discord
+omite entradas genéricas sem nome relacionado, e o TXT _inventario é detalhado.
+Nenhum número de série ou endereço MAC é consultado intencionalmente para
+exportação. Nomes de dispositivos podem conter nomes personalizados: revise
+os arquivos antes de compartilhar. Sem upload automático.
+A versão mantém o mesmo protocolo de benchmark da 1.0 e a pontuação existente.
+Detectar PC não executa benchmark: nesse caso Incompleto/não comparável é normal.

@@ -1,0 +1,32 @@
+HARDWARE ARENA 2.0 — prévia de desenvolvimento Windows x64
+
+DESENVOLVEDOR: instale Python 3.12 x64 e Inno Setup 6. Execute COMPILAR_TUDO.bat.
+O script baixa PresentMon 2.3.1 do repositório oficial, instala as dependências,
+roda testes e tenta gerar releases/HardwareArena_Setup.exe e HardwareArena_Portable.exe.
+Membros usam somente o instalador ou portátil; não precisam instalar Python.
+O build e a captura ETW ainda não foram testados em Windows. Não há EXE pronto neste ZIP.
+O executável tem console para compatibilidade com o worker sintético. Não é assinado.
+Caso a captura falhe por permissão ETW, execute o aplicativo como administrador apenas se necessário.
+
+TESTE: Detectar PC, abrir FPS real, selecionar jogo, mapa, modo e configurações,
+abrir partida, pressionar F9 ou clicar Iniciar e voltar ao jogo em 5 segundos.
+180 segundos, 1080p, Low, VSync off, sem cap, Deathmatch, três capturas no mesmo mapa.
+O mapa/gráficos são declarados, não detectados. FPS de apresentações não é FPS exibido.
+Ranking relativo ao grupo; dados sintéticos ficam separados. Use Restore/Restaurar histórico
+após redetectar o mesmo hardware para recuperar testes anteriores antes de capturar novamente.
+CSV bruto e logs ficam em %LOCALAPPDATA%/HardwareArena/captures.
+Exportar JSON+TXT no Meu PC; selecione ranking FPS real após importar relatórios.
+Não é antifraude: hashes e foco são verificações locais; JSON pode ser editado.
+
+BOT (OPCIONAL, separado): no Discord Developer Portal crie aplicação e bot, convide
+com scopes bot e applications.commands; não precisa de Administrator. No host com Python,
+instale: py -3.12 -m pip install -r bot/requirements.txt
+No CMD configure set DISCORD_BOT_TOKEN=SEU_TOKEN e set DISCORD_GUILD_ID=ID_DO_SERVIDOR
+Execute py -3.12 bot/bot.py. Não compartilhe token ou banco. O bot deve ficar em execução.
+/benchmark arquivo: envia relatório. /pendentes e /aprovar id: administradores com Manage Server.
+/ranking: mostra resultados aprovados; aprovação é manual, não autentica o benchmark.
+Bot não cria cargos nem publica automaticamente; comandos são registrados no servidor configurado.
+
+Preservado scanner de hardware/periféricos e benchmark sintético 1.1. Consulte LEIA-ME.txt para detalhes antigos.
+Não implementados: telemetria completa durante jogo, detecção automática de gráficos/mapa,
+alertas de gargalo, auto-update, assinatura digital, cargos automáticos e servidor de validação.

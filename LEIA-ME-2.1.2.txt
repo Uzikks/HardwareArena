@@ -1,0 +1,31 @@
+HARDWARE ARENA 2.1.2 - Windows x64
+
+1. Extraia em uma pasta nova para nao misturar com o ambiente anterior.
+2. Feche a versao antiga e outras compilacoes.
+3. Para rodar do codigo: INICIAR.bat (Python 3.12 x64 no computador de desenvolvimento).
+4. Para compilar: COMPILAR_TUDO.bat (Python 3.12 x64 e Inno Setup 6 no computador de desenvolvimento).
+   Para compilar somente o portatil: COMPILAR_TUDO.bat -SkipInstaller.
+5. Distribua os executaveis da pasta releases; os membros nao precisam instalar Python.
+   Os EXEs nao foram compilados neste ambiente Linux.
+
+Correcoes: ambiente .venv-build separado; tentativa novamente em erro de pip;
+PowerShell com politica apenas do processo; PnP sem variavel reservada $PID;
+CIM, Get-PnpDevice, consultas separadas e Raw Input para teclado e mouse;
+resolucao do desktop principal sugerida na aba FPS real (confirme a do jogo);
+perfil manual persistente, com exemplo separado perfil_exemplo_YziKKs.json.
+Importe esse perfil pela aba Perifericos apenas no PC do YziKKs.
+Os modelos comerciais nao expostos ao Windows exigem confirmacao manual.
+O benchmark sintetico continua em 1080p fixo para comparabilidade.
+
+Telemetria: CPU, RAM, disco, contadores graficos WDDM e sensores NVIDIA quando
+expostos por nvidia-smi. Temperatura/potencia CPU e temperatura/potencia/clocks
+AMD/Intel nao implementados. Diagnosticos sao indicios, nao prova de gargalo.
+FPS real via PresentMon externo, sem injecao, com confirmacao manual das
+configuracoes. Nao foi validado em Windows/Valorant/Vanguard neste ambiente.
+
+Se a politica de execucao for imposta por GPO, nao altere a politica do sistema:
+consulte Get-ExecutionPolicy -List e o administrador. Se WinError 32 persistir,
+feche outros processos do projeto; reinicie o Windows se necessario.
+
+11 testes de logica executados com sucesso no Linux. Workflow Windows opcional
+em .github/workflows para build e smoke tests, ainda nao executado.
